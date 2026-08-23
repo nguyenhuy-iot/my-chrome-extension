@@ -40,13 +40,13 @@ Không tạo thêm thư mục nếu chưa có nhu cầu thực tế.
 
 ### Vai trò từng thành phần
 
-| File / Directory | Mục đích |
-| ---------------- | -------------------------------------------------- |
-| `README.md`      | Quy định cách AI sử dụng `.ai/` |
+| File / Directory | Mục đích                                        |
+| ---------------- | ----------------------------------------------- |
+| `README.md`      | Quy định cách AI sử dụng `.ai/`                 |
 | `context.md`     | Trạng thái hiện tại của project (Current state) |
-| `decisions.md`   | Các quyết định kỹ thuật/kiến trúc + lý do |
-| `progress.md`    | Current progress + high-level milestones |
-| `tasks/`         | Requirements + work history cho từng task |
+| `decisions.md`   | Các quyết định kỹ thuật/kiến trúc + lý do       |
+| `progress.md`    | Current progress + high-level milestones        |
+| `tasks/`         | Requirements + work history cho từng task       |
 
 ---
 
@@ -66,10 +66,10 @@ Thông tin liên quan đến một task nên được đặt trong chính file t
 
 Nó phải trả lời:
 
-* Project này là gì?
-* Công nghệ chính là gì?
-* Architecture hiện tại như thế nào?
-* Những constraint/convention nào AI phải tuân thủ?
+- Project này là gì?
+- Công nghệ chính là gì?
+- Architecture hiện tại như thế nào?
+- Những constraint/convention nào AI phải tuân thủ?
 
 ### Không đưa vào `context.md`
 
@@ -109,15 +109,19 @@ Dùng số thứ tự tăng dần (`<number>-<short-description>.md`) để dễ
 # <Task Title>
 
 ## Request
+
 (Mô tả ngắn gọn yêu cầu)
 
 ## Acceptance Criteria
+
 (Tiêu chí hoàn thành)
 
 ## Status
+
 Todo/In Progress/Done/Blocked/Cancelled
 
 <!-- Optional sections below -->
+
 ## Goal
 
 ## Requirements
@@ -131,9 +135,11 @@ Todo/In Progress/Done/Blocked/Cancelled
 ## Implementation Plan
 
 ## Progress
+
 (Ghi chú tiến trình)
 
 ## Result
+
 (Kết quả cuối cùng)
 ```
 

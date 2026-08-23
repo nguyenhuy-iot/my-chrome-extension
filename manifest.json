@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "My Chrome Extension",
+  "version": "0.0.1",
+  "description": "Foundation for Chrome Extension",
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.ts"]
+    }
+  ],
+  "permissions": ["storage"]
+}

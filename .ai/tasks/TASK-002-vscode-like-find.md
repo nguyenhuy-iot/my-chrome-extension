@@ -5,6 +5,7 @@
 Phát triển extension hiện tại thành một công cụ Find/Search nâng cao cho webpage, có UX và keyboard behavior lấy cảm hứng từ VS Code Find Widget, thay thế trải nghiệm `Ctrl+F` mặc định của Chrome trong phạm vi extension có thể kiểm soát.
 
 Repository:
+
 - GitHub: https://github.com/nguyenhuy-iot/my-chrome-extension
 - Stack hiện tại: React + TypeScript + Vite + Chrome Manifest V3 + `@crxjs/vite-plugin`
 - Repository hiện có `src/`, `public/`, `manifest.json`, Vite/Vitest config và mới ở giai đoạn foundation.
@@ -27,9 +28,11 @@ Người dùng đang ở một webpage bất kỳ có text bình thường:
 8. `Shift+Enter` quay về match trước.
 9. `Escape` đóng widget.
 10. Có toggle:
-   - Match Case
-   - Whole Word
-   - Regex
+
+- Match Case
+- Whole Word
+- Regex
+
 11. Regex hoạt động bằng JavaScript `RegExp`, có xử lý regex invalid.
 12. Có thể scroll tới match và giữ match trong viewport.
 13. Không phá DOM/application behavior của website.
@@ -57,7 +60,7 @@ Trước khi chỉnh sửa:
 - Xác định entry point của extension/content script/UI hiện tại.
 - Không giả định cấu trúc source dựa trên task này; phải kiểm tra code thật.
 
-Repository hiện tại là React + TypeScript + Vite + Manifest V3 và README hướng dẫn build bằng `npm run build`, sau đó load thư mục `dist/` vào `chrome://extensions`. 
+Repository hiện tại là React + TypeScript + Vite + Manifest V3 và README hướng dẫn build bằng `npm run build`, sau đó load thư mục `dist/` vào `chrome://extensions`.
 
 ## 3.2 Không rewrite project nếu không cần
 
@@ -94,6 +97,7 @@ Feature này cần tương tác trực tiếp với DOM của webpage.
 Chrome content scripts có thể đọc và thay đổi DOM của trang, đồng thời chạy trong isolated world. Vì vậy Find/search runtime nên nằm ở content-script side, không phải popup-only architecture.
 
 Tham khảo:
+
 - Chrome Content Scripts documentation.
 - Chrome extension Manifest `content_scripts`.
 - `chrome.scripting` nếu implementation hiện tại cần programmatic injection.
@@ -403,7 +407,7 @@ Khi Regex OFF:
 Khi Regex ON:
 
 ```ts
-new RegExp(query, flags)
+new RegExp(query, flags);
 ```
 
 Case-sensitive/case-insensitive phải được kết hợp đúng.
@@ -877,19 +881,19 @@ Text trong script/style không được search.
 
 Phải kiểm tra:
 
-| Input | Expected |
-|---|---|
-| Ctrl+F | Open widget |
-| Cmd+F | Open widget trên macOS |
-| Ctrl+F khi widget mở | Focus input |
-| Escape | Close |
-| Enter | Next |
-| Shift+Enter | Previous |
-| Typing | Update query |
-| Arrow buttons | Navigate |
-| Ctrl+A trong input | Select query |
-| Ctrl+C | Copy query bình thường |
-| Ctrl+V | Paste bình thường |
+| Input                | Expected               |
+| -------------------- | ---------------------- |
+| Ctrl+F               | Open widget            |
+| Cmd+F                | Open widget trên macOS |
+| Ctrl+F khi widget mở | Focus input            |
+| Escape               | Close                  |
+| Enter                | Next                   |
+| Shift+Enter          | Previous               |
+| Typing               | Update query           |
+| Arrow buttons        | Navigate               |
+| Ctrl+A trong input   | Select query           |
+| Ctrl+C               | Copy query bình thường |
+| Ctrl+V               | Paste bình thường      |
 
 Phải kiểm tra input/textarea/contenteditable để tránh phá native editing.
 
@@ -983,8 +987,8 @@ Không execute user query.
 Không dùng:
 
 ```ts
-eval(query)
-new Function(query)
+eval(query);
+new Function(query);
 ```
 
 Regex chỉ được tạo bằng `RegExp`.

@@ -1,0 +1,18 @@
+.myext-find-widget {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: white;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+  display: flex;
+  gap: 5px;
+  font-family: sans-serif;
+}
+
+.myext-find-widget input {
+  padding: 5px;
+}

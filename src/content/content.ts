@@ -1,1 +1,3 @@
-console.log("Content script loaded");
+import { KeyboardManager } from "./keyboard";
+
+KeyboardManager.init();

@@ -40,6 +40,9 @@ export class KeyboardManager {
       this.widget = document.createElement(
         "myext-find-widget",
       ) as FindWidgetElement;
+      this.widget.addEventListener("close", () => {
+        this.closeWidget();
+      });
     }
     document.body.appendChild(this.widget);
     this.isOpen = true;

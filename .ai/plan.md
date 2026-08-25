@@ -80,6 +80,8 @@ _Thiết kế giao diện Widget nhỏ gọn, hiện đại, lấy cảm hứng 
 - [x] **4.1.** Tạo giao diện CSS cô lập `src/find/find-widget.css`:
 - [x] **4.2.** Tạo React Component `src/find/FindWidget.tsx`:
 - [x] **4.3.** Tạo lớp bọc Shadow DOM `src/find/FindWidgetShadow.tsx`:
+- [x] **4.4.** Thêm xử lý sự kiện click nút 'Close' trong `FindWidget.tsx` (truyền custom event từ Shadow DOM lên `KeyboardManager` để đóng widget và giải phóng React Root).
+- [x] **4.5.** Kết nối `FindWidget.tsx` với `SearchEngine` và `HighlightManager` để thực hiện tìm kiếm và tô màu kết quả theo thời gian thực (kèm cơ chế debounce).
 
 ---
 

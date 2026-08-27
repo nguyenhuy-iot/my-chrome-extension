@@ -16,29 +16,30 @@ describe("FindController Integration", () => {
   let mockHighlighter: MockHighlightManager;
 
   beforeEach(() => {
-    dom = new JSDOM("<!DOCTYPE html><html><body><div>Hello World</div></body></html>");
+    dom = new JSDOM(
+      "<!DOCTYPE html><html><body><div>Hello World</div></body></html>",
+    );
     document = dom.window.document;
-    (global as any).document = document;
-    (global as any).NodeFilter = dom.window.NodeFilter;
-    (global as any).Text = dom.window.Text;
-    (global as any).Element = dom.window.Element;
-    (global as any).Range = dom.window.Range;
+    globalThis.document = document;
+    globalThis.NodeFilter = dom.window.NodeFilter;
+    globalThis.Text = dom.window.Text;
+    globalThis.Element = dom.window.Element;
+    globalThis.Range = dom.window.Range;
 
     mockHighlighter = new MockHighlightManager();
     controller = new FindController(
-      document.body,
-      new TextIndexer(),
+      new TextIndexer(document.body, () => {}),
       new DOMRangeMapper(),
-      mockHighlighter
+      mockHighlighter,
     );
   });
 
   it("should update highlights on search", () => {
     controller.open();
     controller.setQuery("Hello");
-    
+
     expect(mockHighlighter.show).toHaveBeenCalled();
-    const ranges = (mockHighlighter.show as any).mock.calls[0][0];
+    const ranges = vi.mocked(mockHighlighter.show).mock.calls[0]?.[0];
     expect(ranges).toHaveLength(1);
   });
 });

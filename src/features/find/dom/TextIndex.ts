@@ -1,3 +1,6 @@
+import { type TextMatch } from "../domain/types";
+export type { TextMatch };
+
 export interface TextSegment {
   node: Text;
   textStart: number;

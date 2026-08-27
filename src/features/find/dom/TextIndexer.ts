@@ -5,9 +5,13 @@ export class TextIndexer {
   private lastIndex: TextIndex | null = null;
   private observer: MutationObserver | null = null;
   private dirty = true;
+  private root: Element;
+  private onInvalidated: () => void;
 
-  constructor(private root: Element, private onInvalidated: () => void) {
-    if (typeof MutationObserver !== 'undefined' && root instanceof Node) {
+  constructor(root: Element, onInvalidated: () => void) {
+    this.root = root;
+    this.onInvalidated = onInvalidated;
+    if (typeof MutationObserver !== "undefined" && root instanceof Node) {
       this.observer = new MutationObserver(() => {
         this.dirty = true;
         this.onInvalidated();
@@ -28,12 +32,15 @@ export class TextIndexer {
     return this.lastIndex;
   }
 
-  private build(): TextIndex {
-    // Trong môi trường test JSDOM, instanceof có thể bị fail nếu khác context. 
+  public build(): TextIndex {
+    // Trong môi trường test JSDOM, instanceof có thể bị fail nếu khác context.
     // Kiểm tra duck-typing đơn giản hơn hoặc chấp nhận bỏ qua kiểm tra chặt chẽ trong test.
-    if (!this.root || (typeof Node !== 'undefined' && !(this.root instanceof Node))) {
-        // Log để debug trong môi trường test
-        console.error("TextIndexer: root is not a valid Node", this.root);
+    if (
+      !this.root ||
+      (typeof Node !== "undefined" && !(this.root instanceof Node))
+    ) {
+      // Log để debug trong môi trường test
+      console.error("TextIndexer: root is not a valid Node", this.root);
     }
     const segments: TextSegment[] = [];
     let logicalText = "";

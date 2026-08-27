@@ -11,9 +11,16 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.runtime.onMessage.addListener(
   (
     message: Message,
-    _sender: chrome.runtime.MessageSender,
+    sender: chrome.runtime.MessageSender,
     sendResponse: (response?: unknown) => void,
   ) => {
+    if (message.type === "CONTENT_SCRIPT_LOADED") {
+      console.log("[myext] Content script handshake received", {
+        tabId: sender.tab?.id,
+        url: message.url,
+      });
+    }
+
     if (message.type === "GET_STATUS") {
       sendResponse({ status: "Ready" });
     }

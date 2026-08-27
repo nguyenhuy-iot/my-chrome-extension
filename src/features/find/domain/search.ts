@@ -1,8 +1,4 @@
-import {
-  type SearchOptions,
-  type SearchResult,
-  type TextMatch,
-} from "./types";
+import { type SearchOptions, type SearchResult, type TextMatch } from "./types";
 
 export function search(
   text: string,

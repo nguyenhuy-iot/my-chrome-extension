@@ -13,6 +13,9 @@
     "check:format": "prettier --check .",
     "check:all": "npm run check:tsc && npm run check:lint && npm run check:format",
     "fix:lint": "eslint . --fix",
+    "format": "prettier --write .",
+    "fix:format": "npm run format",
+    "fix:all": "npm run fix:lint && npm run fix:format && npm run check:all",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -27,6 +30,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
     "@types/chrome": "^0.2.7",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

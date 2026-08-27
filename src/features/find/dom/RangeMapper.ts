@@ -6,7 +6,11 @@ export interface RangeMapper {
 
 export class DOMRangeMapper implements RangeMapper {
   toRange(index: TextIndex, match: TextMatch): Range | null {
-    if (match.start < 0 || match.end > index.text.length || match.start >= match.end) {
+    if (
+      match.start < 0 ||
+      match.end > index.text.length ||
+      match.start >= match.end
+    ) {
       return null;
     }
 
@@ -18,7 +22,7 @@ export class DOMRangeMapper implements RangeMapper {
     }
 
     const range = document.createRange();
-    
+
     // Calculate local offsets
     const startOffset = match.start - startSegment.textStart;
     const endOffset = match.end - endSegment.textStart;
@@ -32,7 +36,7 @@ export class DOMRangeMapper implements RangeMapper {
   private findSegmentForOffset(index: TextIndex, offset: number) {
     // Basic linear search (sufficient for now per design)
     return index.segments.find(
-      (s) => offset >= s.textStart && offset < s.textEnd
+      (s) => offset >= s.textStart && offset < s.textEnd,
     );
   }
 }

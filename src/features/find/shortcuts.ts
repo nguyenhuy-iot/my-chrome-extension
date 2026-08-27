@@ -15,7 +15,12 @@ export function createShortcutManager(
       event.key.toLowerCase() === "f"
     ) {
       event.preventDefault();
-      if (controller.getState().open) {
+      const isOpen = controller.getState().open;
+      console.log("[myext] Find shortcut detected", {
+        key: event.key,
+        isOpen,
+      });
+      if (isOpen) {
         controller.close();
       } else {
         controller.open();
@@ -24,12 +29,17 @@ export function createShortcutManager(
     }
 
     if (controller.getState().open && event.key === "Escape") {
+      console.log("[myext] Escape pressed, closing find widget");
       controller.close();
     }
   };
 
   return {
-    start: () => window.addEventListener("keydown", handleKeyDown, { capture: true }),
-    stop: () => window.removeEventListener("keydown", handleKeyDown, { capture: true }),
+    start: () => {
+      window.addEventListener("keydown", handleKeyDown, { capture: true });
+      console.log("[myext] Shortcut listener started");
+    },
+    stop: () =>
+      window.removeEventListener("keydown", handleKeyDown, { capture: true }),
   };
 }

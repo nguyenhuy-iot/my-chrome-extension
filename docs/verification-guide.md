@@ -34,6 +34,9 @@ Sau lệnh này, thư mục `dist/` sẽ được cập nhật.
 4. Nhấn nút **Load unpacked** (góc trên bên trái).
 5. Chọn thư mục `dist/` trong thư mục project của bạn.
 
+> Sau mỗi lần **Reload** extension, hãy reload tab web cần kiểm tra hoặc mở một
+> tab mới. Chrome không tự inject lại content script vào các tab đang mở.
+
 ### Bước 3: Verify Extension (Smoke Test Checklist)
 
 | Bước               | Kiểm tra                                                                                     |

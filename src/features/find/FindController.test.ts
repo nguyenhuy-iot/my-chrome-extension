@@ -1,8 +1,10 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { FindController } from "./FindController";
 import { TextIndexer } from "./dom/TextIndexer";
 import { DOMRangeMapper } from "./dom/RangeMapper";
 import { JSDOM } from "jsdom";
+
+const highlighter = { clear() {}, show() {} };
 
 describe("FindController", () => {
   let dom: JSDOM;
@@ -10,17 +12,19 @@ describe("FindController", () => {
   let controller: FindController;
 
   beforeEach(() => {
-    dom = new JSDOM("<!DOCTYPE html><html><body><div>Hello</div></body></html>");
+    dom = new JSDOM(
+      "<!DOCTYPE html><html><body><div>Hello</div></body></html>",
+    );
     document = dom.window.document;
-    (global as any).document = document;
-    (global as any).NodeFilter = dom.window.NodeFilter;
-    (global as any).Text = dom.window.Text;
-    (global as any).Element = dom.window.Element;
+    globalThis.document = document;
+    globalThis.NodeFilter = dom.window.NodeFilter;
+    globalThis.Text = dom.window.Text;
+    globalThis.Element = dom.window.Element;
 
     controller = new FindController(
-      document.body,
-      new TextIndexer(),
-      new DOMRangeMapper()
+      new TextIndexer(document.body, () => {}),
+      new DOMRangeMapper(),
+      highlighter,
     );
   });
 

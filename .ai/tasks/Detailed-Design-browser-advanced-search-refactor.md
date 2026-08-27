@@ -235,21 +235,21 @@ If the codebase remains small, `platform/chrome` and `shared/primitives` can sta
 
 ## 5.2 Responsibility matrix
 
-| Module | Owns | Must not own |
-|---|---|---|
-| `entrypoints/content.ts` | bootstrapping content-script feature | search algorithm, DOM traversal details |
-| `shortcuts.ts` | key -> command mapping | widget DOM manipulation |
-| `FindController` | feature orchestration and stateful use cases | React rendering, low-level DOM traversal |
-| `domain/search.ts` | matching logic | `document`, `window`, `Range`, CSS |
-| `domain/types.ts` | domain contracts | browser-specific types where avoidable |
-| `dom/TextIndexer.ts` | document -> searchable text/index | search UI state |
-| `dom/TextIndex.ts` | immutable index representation | DOM mutation handling policy |
-| `dom/RangeMapper.ts` | match offsets -> DOM `Range` | React state |
-| `HighlightManager` | visual highlight lifecycle | search algorithm |
-| `FindWidget.tsx` | rendering + UI state presentation | TreeWalker, Range, MutationObserver |
-| `FindWidgetElement.ts` | custom element + Shadow DOM | search rules |
-| `service-worker.ts` | extension background lifecycle | page search implementation |
-| `platform/chrome/*` | wrappers for Chrome APIs | product-specific find logic |
+| Module                   | Owns                                         | Must not own                             |
+| ------------------------ | -------------------------------------------- | ---------------------------------------- |
+| `entrypoints/content.ts` | bootstrapping content-script feature         | search algorithm, DOM traversal details  |
+| `shortcuts.ts`           | key -> command mapping                       | widget DOM manipulation                  |
+| `FindController`         | feature orchestration and stateful use cases | React rendering, low-level DOM traversal |
+| `domain/search.ts`       | matching logic                               | `document`, `window`, `Range`, CSS       |
+| `domain/types.ts`        | domain contracts                             | browser-specific types where avoidable   |
+| `dom/TextIndexer.ts`     | document -> searchable text/index            | search UI state                          |
+| `dom/TextIndex.ts`       | immutable index representation               | DOM mutation handling policy             |
+| `dom/RangeMapper.ts`     | match offsets -> DOM `Range`                 | React state                              |
+| `HighlightManager`       | visual highlight lifecycle                   | search algorithm                         |
+| `FindWidget.tsx`         | rendering + UI state presentation            | TreeWalker, Range, MutationObserver      |
+| `FindWidgetElement.ts`   | custom element + Shadow DOM                  | search rules                             |
+| `service-worker.ts`      | extension background lifecycle               | page search implementation               |
+| `platform/chrome/*`      | wrappers for Chrome APIs                     | product-specific find logic              |
 
 ---
 
@@ -1291,7 +1291,9 @@ Required DOM fixtures:
 ```
 
 ```html
-<script>console.log('must not be searched')</script>
+<script>
+  console.log("must not be searched");
+</script>
 <div>visible</div>
 ```
 
@@ -1780,7 +1782,7 @@ Avoid vague names:
 Bad:
 
 ```ts
-search(text, query, false, false, true)
+search(text, query, false, false, true);
 ```
 
 Good:
@@ -1790,25 +1792,25 @@ search(text, query, {
   caseSensitive: false,
   wholeWord: false,
   regex: true,
-})
+});
 ```
 
 ---
 
 ## 30. State transition table
 
-| Event | Required state update |
-|---|---|
-| `OPEN` | `open=true`, focus input |
-| `CLOSE` | `open=false`, matches cleared, highlights cleared |
-| `QUERY_CHANGED("abc")` | update query, debounce search |
-| `QUERY_CHANGED("")` | clear matches immediately |
-| `OPTIONS_CHANGED` | update options, rerun search if query non-empty |
-| `SEARCH_SUCCESS` | set matches, currentIndex=0 when matches exist |
-| `SEARCH_ERROR` | clear stale matches, expose error |
-| `NEXT` | advance with wrap-around |
-| `PREVIOUS` | decrement with wrap-around |
-| `DOM_INVALIDATED` | mark index dirty, invalidate ranges/highlights |
+| Event                  | Required state update                             |
+| ---------------------- | ------------------------------------------------- |
+| `OPEN`                 | `open=true`, focus input                          |
+| `CLOSE`                | `open=false`, matches cleared, highlights cleared |
+| `QUERY_CHANGED("abc")` | update query, debounce search                     |
+| `QUERY_CHANGED("")`    | clear matches immediately                         |
+| `OPTIONS_CHANGED`      | update options, rerun search if query non-empty   |
+| `SEARCH_SUCCESS`       | set matches, currentIndex=0 when matches exist    |
+| `SEARCH_ERROR`         | clear stale matches, expose error                 |
+| `NEXT`                 | advance with wrap-around                          |
+| `PREVIOUS`             | decrement with wrap-around                        |
+| `DOM_INVALIDATED`      | mark index dirty, invalidate ranges/highlights    |
 
 ---
 
@@ -2093,9 +2095,7 @@ The end state should expose only a small feature factory to the content entrypoi
 Example:
 
 ```ts
-export function createFindFeature(options: {
-  root: HTMLElement;
-}): {
+export function createFindFeature(options: { root: HTMLElement }): {
   open(): void;
   close(): void;
   destroy(): void;
@@ -2337,24 +2337,24 @@ This is a shape example, not a requirement to copy verbatim.
 
 ## Appendix C — Minimum acceptance test matrix
 
-| Scenario | Expected |
-|---|---|
-| open widget | input is focused |
-| close via X | widget removed, highlights cleared |
-| close via Escape | same result as X |
-| query empty | zero matches |
-| query literal | exact match count |
-| query regex invalid | typed error, no stale highlight |
-| whole-word | substrings rejected |
-| DOM changes after search | stale result not applied |
-| repeated query with stable DOM | index reused |
-| match starts in first text node | correct range |
-| match ends in last text node | correct range |
-| mapping failure | no fake range created |
-| next at last match | wraps to first |
-| previous at first match | wraps to last |
-| unmount | observer/highlights cleaned up |
-| CI | tests/checks/build all run |
+| Scenario                        | Expected                           |
+| ------------------------------- | ---------------------------------- |
+| open widget                     | input is focused                   |
+| close via X                     | widget removed, highlights cleared |
+| close via Escape                | same result as X                   |
+| query empty                     | zero matches                       |
+| query literal                   | exact match count                  |
+| query regex invalid             | typed error, no stale highlight    |
+| whole-word                      | substrings rejected                |
+| DOM changes after search        | stale result not applied           |
+| repeated query with stable DOM  | index reused                       |
+| match starts in first text node | correct range                      |
+| match ends in last text node    | correct range                      |
+| mapping failure                 | no fake range created              |
+| next at last match              | wraps to first                     |
+| previous at first match         | wraps to last                      |
+| unmount                         | observer/highlights cleaned up     |
+| CI                              | tests/checks/build all run         |
 
 ---
 

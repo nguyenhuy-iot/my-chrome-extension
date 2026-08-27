@@ -10,18 +10,18 @@ describe("RangeMapper", () => {
   beforeEach(() => {
     dom = new JSDOM("<!DOCTYPE html><html><body></body></html>");
     document = dom.window.document;
-    (global as any).document = document;
-    (global as any).NodeFilter = dom.window.NodeFilter;
-    (global as any).Text = dom.window.Text;
-    (global as any).Element = dom.window.Element;
-    (global as any).Range = dom.window.Range;
+    globalThis.document = document;
+    globalThis.NodeFilter = dom.window.NodeFilter;
+    globalThis.Text = dom.window.Text;
+    globalThis.Element = dom.window.Element;
+    globalThis.Range = dom.window.Range;
   });
 
   it("should map match to range", () => {
     document.body.innerHTML = "<div>Hello</div>";
     const textNode = document.body.firstChild!.firstChild as Text;
-    const indexer = new TextIndexer();
-    const index = indexer.build(document.body);
+    const indexer = new TextIndexer(document.body, () => {});
+    const index = indexer.build();
     const mapper = new DOMRangeMapper();
 
     const match = { start: 0, end: 5, text: "Hello" };

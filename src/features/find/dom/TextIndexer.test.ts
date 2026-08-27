@@ -7,14 +7,16 @@ describe("TextIndexer", () => {
   let document: Document;
 
   beforeEach(() => {
-    dom = new JSDOM("<!DOCTYPE html><html><body><div id='root'></div></body></html>");
+    dom = new JSDOM(
+      "<!DOCTYPE html><html><body><div id='root'></div></body></html>",
+    );
     document = dom.window.document;
     // Mock global document
-    (global as any).document = document;
-    (global as any).NodeFilter = dom.window.NodeFilter;
-    (global as any).Text = dom.window.Text;
-    (global as any).Element = dom.window.Element;
-    (global as any).Node = dom.window.Node; // Cần Node cho instanceof
+    globalThis.document = document;
+    globalThis.NodeFilter = dom.window.NodeFilter;
+    globalThis.Text = dom.window.Text;
+    globalThis.Element = dom.window.Element;
+    globalThis.Node = dom.window.Node; // Cần Node cho instanceof
   });
 
   it("should build index with block separation", () => {

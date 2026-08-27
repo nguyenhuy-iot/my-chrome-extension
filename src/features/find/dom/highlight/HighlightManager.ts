@@ -1,6 +1,6 @@
 export interface HighlightManager {
   clear(): void;
-  show(ranges: readonly Range[], activeIndex: number): void;
+  show(ranges: readonly Range[], activeIndex: number | null): void;
 }
 
 export class DOMHighlightManager implements HighlightManager {
@@ -28,28 +28,23 @@ export class DOMHighlightManager implements HighlightManager {
   }
 
   clear(): void {
-    // @ts-ignore: CSS Highlight API
     if (CSS.highlights) {
-      // @ts-ignore
       CSS.highlights.delete("myext-find-match");
-      // @ts-ignore
       CSS.highlights.delete("myext-find-active-match");
     }
   }
 
-  show(ranges: readonly Range[], activeIndex: number): void {
+  show(ranges: readonly Range[], activeIndex: number | null): void {
     this.clear();
-    
-    // @ts-ignore: CSS Highlight API
+
     if (!CSS.highlights) return;
 
     const allRanges = Array.from(ranges);
-    const activeRange = allRanges[activeIndex];
+    const activeRange =
+      activeIndex === null ? undefined : allRanges[activeIndex];
 
-    // @ts-ignore
     CSS.highlights.set("myext-find-match", new Highlight(...allRanges));
     if (activeRange) {
-      // @ts-ignore
       CSS.highlights.set("myext-find-active-match", new Highlight(activeRange));
     }
   }

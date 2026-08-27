@@ -1,7 +1,8 @@
+import React from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { FindWidget } from "./ui/FindWidget";
-import { type FindController } from "./FindController";
-import styleText from "./ui/find-widget.css?inline";
+import { FindWidget } from "./FindWidget";
+import { type FindController } from "../FindController";
+import styleText from "./find-widget.css?inline";
 
 export class FindWidgetElement extends HTMLElement {
   private shadow: ShadowRoot;
@@ -11,6 +12,7 @@ export class FindWidgetElement extends HTMLElement {
   constructor() {
     super();
     this.shadow = this.attachShadow({ mode: "open" });
+    this.controller = null;
   }
 
   setController(controller: FindController) {
@@ -18,20 +20,24 @@ export class FindWidgetElement extends HTMLElement {
   }
 
   connectedCallback() {
+    console.log("[myext] FindWidgetElement connected");
     if (!this.controller) return;
 
     const style = document.createElement("style");
     style.textContent = styleText;
     this.shadow.appendChild(style);
-    
+
     const container = document.createElement("div");
     this.shadow.appendChild(container);
 
     this.root = createRoot(container);
-    this.root.render(<FindWidget controller={this.controller} />);
+    this.root.render(
+      React.createElement(FindWidget, { controller: this.controller }),
+    );
   }
 
   disconnectedCallback() {
+    console.log("[myext] FindWidgetElement disconnected");
     if (this.root) {
       this.root.unmount();
       this.root = null;
@@ -39,6 +45,10 @@ export class FindWidgetElement extends HTMLElement {
   }
 }
 
-if (!customElements.get("myext-find-widget")) {
-  customElements.define("myext-find-widget", FindWidgetElement);
+const customElementRegistry = globalThis.customElements;
+
+if (!customElementRegistry) {
+  console.error("[myext] Custom Elements API is unavailable");
+} else if (!customElementRegistry.get("myext-find-widget")) {
+  customElementRegistry.define("myext-find-widget", FindWidgetElement);
 }

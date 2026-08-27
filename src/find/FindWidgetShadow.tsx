@@ -4,7 +4,7 @@ import { DomTextIndexer } from "../dom/DomTextIndexer";
 import { SearchEngine } from "../search/SearchEngine";
 import { RangeMapper } from "../dom/RangeMapper";
 import { HighlightManager } from "../highlight/HighlightManager";
-import styleText from "./find-widget.css?inline";
+import styleText from "../features/find/ui/find-widget.css?inline";
 
 export class FindWidgetElement extends HTMLElement {
   private shadow: ShadowRoot;
@@ -143,5 +143,3 @@ export class FindWidgetElement extends HTMLElement {
     }
   }
 }
-
-customElements.define("myext-find-widget", FindWidgetElement);

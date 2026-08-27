@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { search } from "./search";
-import { type TextMatch } from "./types";
 
 describe("search domain", () => {
   it("should find literal matches (case-insensitive)", () => {

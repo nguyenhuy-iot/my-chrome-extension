@@ -1,4 +1,9 @@
-import { type TextMatch, type SearchError, type SearchOptions, DEFAULT_SEARCH_OPTIONS } from "./domain/types";
+import {
+  type TextMatch,
+  type SearchError,
+  type SearchOptions,
+  DEFAULT_SEARCH_OPTIONS,
+} from "./domain/types";
 import { type TextIndex } from "./dom/TextIndex";
 import { type TextIndexer } from "./dom/TextIndexer";
 import { type RangeMapper } from "./dom/RangeMapper";
@@ -27,14 +32,19 @@ export class FindController {
   };
 
   private listeners = new Set<() => void>();
-  private index: TextIndex | null = null;
+  private indexer: TextIndexer;
+  private mapper: RangeMapper;
+  private highlighter: HighlightManager;
 
   constructor(
-    private root: Element,
-    private indexer: TextIndexer,
-    private mapper: RangeMapper,
-    private highlighter: HighlightManager,
-  ) {}
+    indexer: TextIndexer,
+    mapper: RangeMapper,
+    highlighter: HighlightManager,
+  ) {
+    this.indexer = indexer;
+    this.mapper = mapper;
+    this.highlighter = highlighter;
+  }
 
   getState(): FindState {
     return { ...this.state };
@@ -50,12 +60,14 @@ export class FindController {
   }
 
   open() {
+    console.log("[myext] FindController.open");
     this.state = { ...this.state, open: true };
     this.notify();
     this.runSearch();
   }
 
   close() {
+    console.log("[myext] FindController.close");
     this.state = {
       ...this.state,
       open: false,
@@ -70,6 +82,9 @@ export class FindController {
   }
 
   setQuery(query: string) {
+    console.log("[myext] FindController.setQuery", {
+      queryLength: query.length,
+    });
     this.state = { ...this.state, query };
     this.runSearch();
   }
@@ -78,7 +93,13 @@ export class FindController {
     const index = this.indexer.getIndex();
 
     if (!this.state.query) {
-      this.state = { ...this.state, matches: [], currentIndex: 0, error: null, status: "idle" };
+      this.state = {
+        ...this.state,
+        matches: [],
+        currentIndex: 0,
+        error: null,
+        status: "idle",
+      };
       this.highlighter.clear();
       this.notify();
       return;
@@ -90,43 +111,85 @@ export class FindController {
     const result = search(index.text, this.state.query, this.state.options);
 
     if (result.ok) {
-      this.state = { 
-        ...this.state, 
-        matches: result.matches, 
-        currentIndex: result.matches.length > 0 ? 0 : 0, 
-        error: null, 
-        status: "ready" 
+      console.log("[myext] Search completed", {
+        indexedTextLength: index.text.length,
+        matches: result.matches.length,
+      });
+      this.state = {
+        ...this.state,
+        matches: result.matches,
+        currentIndex: result.matches.length > 0 ? 0 : 0,
+        error: null,
+        status: "ready",
       };
 
       this.updateHighlights(index);
     } else {
-      this.state = { ...this.state, matches: [], currentIndex: 0, error: result.error, status: "ready" };
+      console.warn("[myext] Search failed", result.error);
+      this.state = {
+        ...this.state,
+        matches: [],
+        currentIndex: 0,
+        error: result.error,
+        status: "ready",
+      };
       this.highlighter.clear();
     }
     this.notify();
   }
 
   private updateHighlights(index: TextIndex) {
-    const ranges = this.state.matches
-      .map((m) => this.mapper.toRange(index, m))
+    const mappedMatches = this.state.matches.map((match) => ({
+      match,
+      range: this.mapper.toRange(index, match),
+    }));
+    const ranges = mappedMatches
+      .map(({ range }) => range)
       .filter((r): r is Range => r !== null);
-      
-    this.highlighter.show(ranges, this.state.currentIndex);
+    const activeRange = mappedMatches[this.state.currentIndex]?.range ?? null;
+    const activeIndex = activeRange ? ranges.indexOf(activeRange) : -1;
+
+    console.log("[myext] Highlight ranges mapped", {
+      requestedMatches: this.state.matches.length,
+      mappedRanges: ranges.length,
+      currentMatch: this.state.matches[this.state.currentIndex]?.text,
+      activeRangeText: activeRange?.toString(),
+    });
+
+    this.highlighter.show(ranges, activeIndex >= 0 ? activeIndex : null);
+  }
+
+  private scrollToCurrentMatch(index: TextIndex) {
+    const match = this.state.matches[this.state.currentIndex];
+    if (!match) return;
+
+    const range = this.mapper.toRange(index, match);
+    const element = range?.startContainer.parentElement;
+    if (element && typeof element.scrollIntoView === "function") {
+      element.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
 
   next() {
     if (this.state.matches.length === 0) return;
-    const currentIndex = (this.state.currentIndex + 1) % this.state.matches.length;
+    const currentIndex =
+      (this.state.currentIndex + 1) % this.state.matches.length;
     this.state = { ...this.state, currentIndex };
-    this.updateHighlights(this.indexer.getIndex());
+    const index = this.indexer.getIndex();
+    this.updateHighlights(index);
+    this.scrollToCurrentMatch(index);
     this.notify();
   }
 
   previous() {
     if (this.state.matches.length === 0) return;
-    const currentIndex = (this.state.currentIndex - 1 + this.state.matches.length) % this.state.matches.length;
+    const currentIndex =
+      (this.state.currentIndex - 1 + this.state.matches.length) %
+      this.state.matches.length;
     this.state = { ...this.state, currentIndex };
-    this.updateHighlights(this.indexer.getIndex());
+    const index = this.indexer.getIndex();
+    this.updateHighlights(index);
+    this.scrollToCurrentMatch(index);
     this.notify();
   }
 }

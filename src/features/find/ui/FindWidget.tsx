@@ -9,7 +9,12 @@ export const FindWidget: React.FC<FindWidgetProps> = ({ controller }) => {
   const [state, setState] = useState<FindState>(controller.getState());
 
   useEffect(() => {
-    return controller.subscribe(() => setState(controller.getState()));
+    const unsubscribe = controller.subscribe(() =>
+      setState(controller.getState()),
+    );
+    return () => {
+      unsubscribe();
+    };
   }, [controller]);
 
   return (
@@ -22,11 +27,16 @@ export const FindWidget: React.FC<FindWidgetProps> = ({ controller }) => {
         autoFocus
       />
       <span>
-        {state.matches.length > 0 ? state.currentIndex + 1 : 0}/{state.matches.length}
+        {state.matches.length > 0 ? state.currentIndex + 1 : 0}/
+        {state.matches.length}
       </span>
       <button onClick={() => controller.previous()}>&lt;</button>
       <button onClick={() => controller.next()}>&gt;</button>
-      <button className="myext-close-btn" onClick={() => controller.close()} aria-label="Close">
+      <button
+        className="myext-close-btn"
+        onClick={() => controller.close()}
+        aria-label="Close"
+      >
         &times;
       </button>
     </div>

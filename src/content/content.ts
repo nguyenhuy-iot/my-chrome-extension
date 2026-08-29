@@ -1,5 +1,4 @@
-import { initFindFeature } from "../features/find";
-import { createShortcutManager } from "../features/find/shortcuts";
+import { initHelloFeature } from "../features/hello";
 
 console.log("[myext] Content script loaded", {
   url: window.location.href,
@@ -13,9 +12,8 @@ void chrome.runtime
   });
 
 try {
-  const controller = initFindFeature(document.body);
-  createShortcutManager(controller).start();
-  console.log("[myext] Find feature initialized");
+  initHelloFeature(document.body);
+  console.log("[myext] Hello feature initialized");
 } catch (error) {
-  console.error("[myext] Find feature initialization failed", error);
+  console.error("[myext] Hello feature initialization failed", error);
 }

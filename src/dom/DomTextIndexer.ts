@@ -27,11 +27,6 @@ export class DomTextIndexer {
           return NodeFilter.FILTER_REJECT;
         }
 
-        // Skip shadow DOM roots if they contain our widget
-        if (parent.closest("myext-find-widget")) {
-          return NodeFilter.FILTER_REJECT;
-        }
-
         return NodeFilter.FILTER_ACCEPT;
       },
     });

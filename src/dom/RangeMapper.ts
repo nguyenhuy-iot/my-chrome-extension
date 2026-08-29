@@ -1,5 +1,10 @@
-import type { MatchResult } from "../search/types";
 import type { TextSegment } from "./DomTextIndexer";
+
+export interface MatchResult {
+  start: number;
+  end: number;
+  text: string;
+}
 
 export class RangeMapper {
   public static mapMatchToRange(

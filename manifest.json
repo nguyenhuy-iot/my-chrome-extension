@@ -7,12 +7,35 @@
     "service_worker": "src/background/service-worker.ts",
     "type": "module"
   },
+  "action": {
+    "default_title": "Hello",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["src/content/content.ts"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/content.ts"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "permissions": ["storage"]
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ]
 }

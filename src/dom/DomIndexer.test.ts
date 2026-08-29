@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { DomTextIndexer } from "./DomTextIndexer";
-import { RangeMapper } from "./RangeMapper";
-import type { MatchResult } from "../search/types";
+import { RangeMapper, type MatchResult } from "./RangeMapper";
 
 describe("DomIndexer and RangeMapper", () => {
   let container: HTMLElement;

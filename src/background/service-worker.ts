@@ -7,6 +7,19 @@ chrome.runtime.onInstalled.addListener(() => {
   console.log("Extension installed");
 });
 
+chrome.action.onClicked.addListener(async (tab) => {
+  if (!tab.id) {
+    return;
+  }
+
+  await chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    func: () => {
+      alert("Hello");
+    },
+  });
+});
+
 // Example message listener
 chrome.runtime.onMessage.addListener(
   (
